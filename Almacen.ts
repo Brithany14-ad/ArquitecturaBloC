@@ -1,5 +1,10 @@
+
 export class Almacen {
-    obtenerIngredientes(receta: string): string[] {
-        return receta === "Ensalada" ? ["Lechuga", "Tomate"] : ["Pasta", "Salsa"];
+    public obtenerPreparacion(receta: string): string {
+    
+        if (receta === "Espagueti") {
+            return "Pasta, carne, queso, salsa ";
+        }
+        return "Pasta";
     }
 }
