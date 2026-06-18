@@ -272,11 +272,4 @@ Plato { nombre: 'Ensalada', ingredientes: [ 'Lechuga', 'Tomate' ] }
 --- FIN DEL FLUJO ---
 ```
 
-## Posibles mejoras
 
-La implementación actual es **síncrona y didáctica**, ideal para entender el concepto, pero un BLoC real en producción suele ser **reactivo**. Algunas mejoras para acercarlo a un BLoC "de verdad":
-
-- Usar **Streams/Observables** (por ejemplo con RxJS) en lugar de un valor de retorno directo, para que `ChefBloc` *emita* estados en el tiempo en lugar de devolverlos de inmediato.
-- Definir **clases de Eventos** explícitas (ej. `PedirRecetaEvent`) en lugar de pasar un `string` plano, lo que facilita escalar a más tipos de eventos.
-- Definir **clases de Estado** más ricas, como `PlatoCargando`, `PlatoListo(Plato)` y `PlatoError(mensaje)`, para representar también los estados de carga y error mencionados en el diagrama de flujo.
-- Mover `Almacen` a una carpeta `/repositories` y `Plato` a `/models`, siguiendo la estructura de carpetas (`scaffolding`) recomendada en la arquitectura.
